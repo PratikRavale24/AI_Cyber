@@ -1,3 +1,4 @@
+import os
 import time
 from pathlib import Path
 from dotenv import load_dotenv
@@ -20,5 +21,7 @@ def analyze(payload: AnalysisRequest):
     if ai:
         result.update({k: ai[k] for k in ("red_flags", "highlight_words", "explanation", "recommended_action", "cyber_tip") if ai.get(k)})
         result["source"] = "Gemini AI + local security analysis"
+    elif os.getenv("GEMINI_API_KEY"):
+        result["source"] = "Local fallback (Gemini temporarily unavailable)"
     result["analysis_time_ms"] = round((time.perf_counter() - started) * 1000)
     return result

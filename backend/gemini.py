@@ -8,7 +8,9 @@ def analyze_with_gemini(message):
     key = os.getenv("GEMINI_API_KEY")
     if not key: return None
     try:
-        text = genai.Client(api_key=key).models.generate_content(model="gemini-2.5-flash", contents=PROMPT + message).text.strip()
+        # Gemini 2.5 Flash is unavailable for newly created API projects. Gemini 3.5
+        # Flash is Google's currently recommended stable replacement.
+        text = genai.Client(api_key=key).models.generate_content(model="gemini-3.5-flash", contents=PROMPT + message).text.strip()
         text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text).strip()
         data = json.loads(text)
         required = {"risk_score", "classification", "red_flags", "highlight_words", "explanation", "recommended_action", "cyber_tip"}
